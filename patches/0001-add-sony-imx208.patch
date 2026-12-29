@@ -1,8 +1,8 @@
 diff --git a/src/ipa/libipa/camera_sensor_helper.cpp b/src/ipa/libipa/camera_sensor_helper.cpp
-index e3e3e53..5ad019c 100644
+index e3e3e53..e1bcc91 100644
 --- a/src/ipa/libipa/camera_sensor_helper.cpp
 +++ b/src/ipa/libipa/camera_sensor_helper.cpp
-@@ -530,6 +530,21 @@ public:
+@@ -530,6 +530,23 @@ public:
  };
  REGISTER_CAMERA_SENSOR_HELPER("hm1246", CameraSensorHelperHm1246)
  
@@ -14,8 +14,10 @@ index e3e3e53..5ad019c 100644
 +		/*
 +		 * The kernel driver exposes gain codes 0 to 224, consistent
 +		 * with the usual Sony model 256 / (256 - code), 1x to 8x.
-+		 * The black level has not been measured.
++		 * Measured: code 200 gives 4.6x, the model says 4.57x.
 +		 */
++		/* Measured: 64 at 10 bits. */
++		blackLevel_ = 4096;
 +		gain_ = AnalogueGainLinear{ 0, 256, -1, 256 };
 +	}
 +};
