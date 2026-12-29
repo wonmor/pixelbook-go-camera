@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run an app that only knows plain V4L2 webcams with the camera bridged in: with-camera zoom
+p=/opt/libcamera-imx208
+LD_PRELOAD="$p/lib/libcamera-base.so.0.7 $p/lib/libcamera.so.0.7 $p/libexec/libcamera/v4l2-compat.so${LD_PRELOAD:+ $LD_PRELOAD}"
+export LD_PRELOAD
+exec "$@"
